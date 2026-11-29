@@ -1,0 +1,45 @@
+/* Android edition: motion is confined to the player and decorative surfaces. */
+.brandmark, .login-card .eyebrow {
+  background: radial-gradient(ellipse at 80% 8%, #72a579, transparent 64%), #204e43;
+  color: #f2f5db;
+}
+.login-card .eyebrow {display:table; padding:5px 12px; border-radius:20px; letter-spacing:.12em}
+.login-dialog::backdrop {background:radial-gradient(ellipse at 75% 15%, #356f6088, transparent 56%), #122f2bc4}
+#player {isolation:isolate; background:linear-gradient(128deg,#f4f8e9,#fbfdf7 42%,#ecf5ee); box-shadow:0 8px 32px #123e392a; overflow:hidden}
+#player::before, #practice-player::before {
+  content:""; pointer-events:none; position:absolute; inset:0 0 auto; height:2px;
+  background:linear-gradient(90deg,transparent,#7ba881,#c3cf8e,#69ad99,transparent);
+}
+tr.playing td:first-child {box-shadow:inset 3px 0 #4a966d}
+#player .sound-orb {position:relative; font-size:0; flex-shrink:0; overflow:hidden; background:#235748}
+#player .sound-orb::before {
+  content:""; position:absolute; inset:18%; border-radius:4px;
+  background:linear-gradient(#d6f0be,#d6f0be) 8% 50% / 9% 30%,
+    linear-gradient(#c4e6af,#c4e6af) 29% 50% / 9% 70%,
+    linear-gradient(#fff0b6,#fff0b6) 50% 50% / 9% 100%,
+    linear-gradient(#c4e6af,#c4e6af) 71% 50% / 9% 58%,
+    linear-gradient(#d6f0be,#d6f0be) 92% 50% / 9% 35%;
+  background-repeat:no-repeat;
+}
+#player::after {
+  content:""; pointer-events:none; position:absolute; z-index:-1; top:0; right:0;
+  width:42%; height:100%; opacity:.55;
+  background:radial-gradient(circle at 16% 31%,#9ac990 1px,transparent 2px),
+    radial-gradient(circle at 61% 16%,#c2ae63 1px,transparent 2px),
+    radial-gradient(circle at 83% 73%,#78b59a 1.5px,transparent 2.5px),
+    radial-gradient(circle at 43% 65%,#a7c991 1px,transparent 2px);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .login-dialog[open] .login-card, #player:not(.hidden), #practice-player:not(.hidden) {animation:tj-arrive .32s ease-out both}
+  #player:has(#player-toggle[aria-label="暂停"]) .sound-orb::before {animation:tj-wave .9s ease-in-out infinite alternate}
+  #player:has(#player-toggle[aria-label="暂停"])::after {animation:tj-dust 4s ease-in-out infinite alternate}
+  tr.playing td:first-child {animation:tj-highlight .55s ease-out}
+  @keyframes tj-wave {from{transform:scaleY(.48)}65%{transform:scaleY(1)}to{transform:scaleY(.75)}}
+  @keyframes tj-dust {to{transform:translate(-10px,-5px);opacity:.85}}
+  @keyframes tj-highlight {from{background-color:#d1ebd2}}
+  @keyframes tj-arrive {from{opacity:.35;translate:0 7px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:760px) {
+  #player .sound-orb.small {display:flex;width:24px;height:28px;border-radius:8px}
+  #player .player-word {gap:6px}
+}
